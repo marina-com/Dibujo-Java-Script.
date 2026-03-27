@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<canvas id="miCanvas" width="800" height="800"></canvas>
+
+<script>
+
+var canvas = document.getElementById("miCanvas");
+var contexto = canvas.getContext("2d");
+
+// fondo
+contexto.fillStyle = "rgb(250,250,250)";
+contexto.fillRect(0,0,800,800);
+
+for(let i=0;i<200;i++){
+
+ let x = Math.random()*800;
+ let y = Math.random()*800;
+ let tamaño = Math.random()*120+20;
+ let alpha = Math.random()*0.5+0.2;
+
+ let color = Math.floor(Math.random()*3);
+
+ // rojo
+ if(color==0){
+   contexto.fillStyle="rgba(255,"+Math.random()*120+","+Math.random()*120+","+alpha+")";
+ }
+
+ // azul
+ if(color==1){
+   contexto.fillStyle="rgba("+Math.random()*120+","+Math.random()*120+",255,"+alpha+")";
+ }
+
+ // amarillo
+ if(color==2){
+   contexto.fillStyle="rgba(255,"+(200+Math.random()*55)+","+Math.random()*80+","+alpha+")";
+ }
+
+ if(Math.random()>0.5){
+   contexto.fillRect(x,y,tamaño,tamaño);
+ }else{
+   contexto.beginPath();
+   contexto.arc(x,y,tamaño,0,Math.PI*2);
+   contexto.fill();
+ }
+
+}
+
+</script>
+
+</body>
+</html>
